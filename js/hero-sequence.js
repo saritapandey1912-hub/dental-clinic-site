@@ -98,18 +98,17 @@
   }
 
   function computeDrawRect(imgW, imgH, zoom, offsetX, offsetY) {
-    // Frame the tooth generously on both desktop widescreen and 390px mobile portrait
+    // Frame the tooth cleanly in the upper showcase window on mobile so headlines never overlap it
     const aspect = imgW / imgH;
     const portrait = state.w < state.h;
-    const targetH = portrait ? state.h * 0.72 * zoom : state.h * 0.94 * zoom;
+    const targetH = portrait ? state.h * 0.36 * zoom : state.h * 0.94 * zoom;
     const targetW = targetH * aspect;
-    const maxW = portrait ? state.w * 1.85 * zoom : state.w * 1.15 * zoom;
+    const maxW = portrait ? state.w * 1.25 * zoom : state.w * 1.15 * zoom;
     const scale = targetW > maxW ? maxW / targetW : 1;
     const drawW = targetW * scale;
     const drawH = targetH * scale;
     const x = (state.w - drawW) * 0.5 + offsetX;
-    // Slight upward nudge on mobile so bottom headlines have breathing room
-    const baseY = portrait ? state.h * 0.37 : state.h * 0.5;
+    const baseY = portrait ? state.h * 0.275 : state.h * 0.5;
     const y = baseY - drawH * 0.5 + offsetY;
     return { x, y, w: drawW, h: drawH };
   }
@@ -117,7 +116,7 @@
   function drawStudioBackdrop(ctx, p) {
     const { w, h } = state;
     const cx = w * 0.5 + state.smoothMX * 18;
-    const cy = (w < h ? h * 0.39 : h * 0.48) + state.smoothMY * 14;
+    const cy = (w < h ? h * 0.275 : h * 0.48) + state.smoothMY * 14;
     const outerR = Math.max(w, h) * 0.78;
 
     const grad = ctx.createRadialGradient(cx, cy, 0, cx, cy, outerR);
@@ -304,7 +303,7 @@
       const order = [3, 2, 1, 0];
       for (const i of order) {
         const img = state.layers[i];
-        const dyPx = layerOffsets[i] * (state.w < state.h ? state.h * 0.7 : state.h * 0.92);
+        const dyPx = layerOffsets[i] * (state.w < state.h ? state.h * 0.45 : state.h * 0.92);
         const microFloat = state.reducedMotion ? 0 : Math.sin(state.time * 1.25 + i * 0.85) * 3.5 * exp * breathe[i];
         const rect = computeDrawRect(
           img.naturalWidth,
