@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en" class="is-loading">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>[CLINIC NAME] — Modern Dental Clinic in [CITY]</title>
+  <meta name="description" content="Calm, precision-guided dental care in [CITY]. Explore treatments, preview your visit, and book an appointment or message [CLINIC NAME] on WhatsApp.">
+  <meta name="theme-color" content="#06343D">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="[CLINIC NAME] — Modern Dental Clinic in [CITY]">
+  <meta property="og:description" content="Explore whitening, implants, clear aligners, root canal care, braces, and kids' dentistry at [CLINIC NAME].">
+  <meta property="og:image" content="assets/images/hero-start.jpg">
+
+  <!-- Fonts: Anton (display) + Manrope (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="preload" as="image" href="assets/images/hero-start.jpg">
+  <link rel="stylesheet" href="css/styles.css">
+
+  <!-- Local SEO Dentist Schema (populated dynamically from js/config.js) -->
+  <script type="application/ld+json" id="dentistSchema">
+  {
+    "@context": "https://schema.org",
+    "@type": "Dentist",
+    "name": "[CLINIC NAME]",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "[ADDRESS]",
+      "addressLocality": "[CITY]"
+    },
+    "telephone": "[PHONE]",
+    "openingHours": "[HOURS]"
+  }
+  </script>
+</head>
+<body class="is-loading">
+  <a href="#treatments" class="sr-only">Skip to treatments</a>
+
+  <!-- ======================================================================
+       1. LOADER — SVG Tooth Outline Drawing + Percentage
+       ====================================================================== -->
+  <div class="loader" id="loader" role="status" aria-live="polite" aria-label="Loading clinic experience">
+    <div class="loader-inner">
+      <div class="loader-tooth-wrap" aria-hidden="true">
+        <div class="loader-glow"></div>
+        <svg class="loader-tooth" viewBox="0 0 100 116" fill="none">
+          <defs>
+            <linearGradient id="toothStrokeGrad" x1="12" y1="8" x2="88" y2="108" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#F7F5F0"/>
+              <stop offset="55%" stop-color="#7FE0C9"/>
+              <stop offset="100%" stop-color="#FF7A59"/>
+            </linearGradient>
+          </defs>
+          <!-- Ghost baseline contour -->
+          <path class="loader-tooth-ghost" d="M31 12 C21 12 13 21 13 34 C13 48 18 59 21 71 C24 85 26 104 34 104 C40 104 42 84 50 84 C58 84 60 104 66 104 C74 104 76 85 79 71 C82 59 87 48 87 34 C87 21 79 12 69 12 C60 12 56 17 50 17 C44 17 40 12 31 12 Z"/>
+          <!-- Self-drawing animated tooth outline -->
+          <path id="loaderToothStroke" class="loader-tooth-stroke" d="M31 12 C21 12 13 21 13 34 C13 48 18 59 21 71 C24 85 26 104 34 104 C40 104 42 84 50 84 C58 84 60 104 66 104 C74 104 76 85 79 71 C82 59 87 48 87 34 C87 21 79 12 69 12 C60 12 56 17 50 17 C44 17 40 12 31 12 Z"/>
+          <!-- Minimal sparkle dot -->
+          <path id="loaderToothSpark" class="loader-tooth-spark" d="M77 16 L79 22 L85 24 L79 26 L77 32 L75 26 L69 24 L75 22 Z"/>
+        </svg>
+      </div>
+      <div class="loader-pct"><span id="loaderPctNum">0</span><span class="loader-pct-sign">%</span></div>
+      <div class="loader-bar" aria-hidden="true"><div class="loader-bar-fill" id="loaderBarFill"></div></div>
+      <p class="loader-label" data-clinic-name>[CLINIC NAME]</p>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       FLOATING PILL NAVBAR
+       ====================================================================== -->
+  <header class="navbar" id="navbar">
+    <a href="#hero" class="nav-brand" aria-label="Home">
+      <span class="nav-brand-mark" aria-hidden="true">
+        <svg width="16" height="18" viewBox="0 0 24 28" fill="none">
+          <path d="M7.5 3C4.8 3 2.5 5.4 2.5 9C2.5 13 4 16 4.8 19.2C5.5 22.2 6.2 25.5 8 25.5C9.7 25.5 10.2 20.4 12 20.4C13.8 20.4 14.3 25.5 16 25.5C17.8 25.5 18.5 22.2 19.2 19.2C20 16 21.5 13 21.5 9C21.5 5.4 19.2 3 16.5 3C14.3 3 13.3 4.3 12 4.3C10.7 4.3 9.7 3 7.5 3Z" fill="currentColor"/>
+        </svg>
+      </span>
+      <span data-clinic-name>[CLINIC NAME]</span>
+    </a>
+
+    <nav class="nav-links" aria-label="Primary navigation">
+      <a href="#hero" class="nav-link is-active" data-section="hero">Overview</a>
+      <a href="#treatments" class="nav-link" data-section="treatments">Treatments</a>
+      <a href="#visit" class="nav-link" data-section="visit">Visit</a>
+      <a href="#care-plan" class="nav-link" data-section="care-plan">Plan</a>
+      <a href="#clinic" class="nav-link" data-section="clinic">Clinic</a>
+      <a href="#faq" class="nav-link" data-section="faq">FAQ</a>
+    </nav>
+
+    <div class="nav-actions">
+      <button type="button" class="nav-plan-badge" id="navPlanBadge" data-open-drawer aria-label="Open selected care plan drawer">
+        <span class="nav-plan-dot"></span><span>Plan 0/3</span>
+      </button>
+      <a href="#contact" class="nav-cta" data-open-drawer>Book</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- ====================================================================
+         2. HERO — Full-Screen Pinned Scroll-Scrubbed Canvas
+         ==================================================================== -->
+    <section class="hero-scroll" id="hero" aria-label="Featured 3D molar layer exploration">
+      <div class="hero-pin">
+        <canvas class="hero-canvas" id="heroCanvas" aria-label="3D glossy molar separating into enamel, dentin, pulp, and root layers as you scroll"></canvas>
+        <div class="hero-vignette" aria-hidden="true"></div>
+        <div class="hero-ghost-num" aria-hidden="true">01</div>
+
+        <!-- Subtle anatomical callouts revealed as molar separates (desktop) -->
+        <div class="hero-callouts" id="heroCallouts" aria-hidden="true">
+          <span class="callout callout-1"><span class="callout-line"></span>Enamel Shield</span>
+          <span class="callout callout-2"><span class="callout-line"></span>Dentin Core</span>
+          <span class="callout callout-3 callout--coral"><span class="callout-line"></span>Pulp &amp; Canal</span>
+          <span class="callout callout-4"><span class="callout-line"></span>Root Structure</span>
+        </div>
+
+        <div class="hero-overlay">
+          <div class="hero-eyebrow">
+            <span class="hero-eyebrow-dot" aria-hidden="true"></span>
+            <span data-clinic-name>[CLINIC NAME]</span>
+          </div>
+
+          <div class="hero-headlines" aria-live="polite">
+            <div class="hero-slide-copy is-initial">
+              <p class="hero-kicker">Precision Dental Care</p>
+              <h1 class="hero-title">
+                <span class="hero-title-line"><span class="hero-title-inner">Built For</span></span>
+                <span class="hero-title-line"><span class="hero-title-inner"><span class="accent-mint">Calm</span> Smiles.</span></span>
+              </h1>
+              <p class="hero-sub">Scroll to look inside every layer of thoughtful, unhurried dentistry.</p>
+            </div>
+
+            <div class="hero-slide-copy" aria-hidden="true">
+              <p class="hero-kicker">Inside Every Tooth</p>
+              <h2 class="hero-title">
+                <span class="hero-title-line"><span class="hero-title-inner">Layer By</span></span>
+                <span class="hero-title-line"><span class="hero-title-inner"><span class="accent-coral">Layer</span> Clarity.</span></span>
+              </h2>
+              <p class="hero-sub">Digital imaging and gentle techniques designed around preserving natural structure.</p>
+            </div>
+
+            <div class="hero-slide-copy" aria-hidden="true">
+              <p class="hero-kicker">Unhurried Planning</p>
+              <h2 class="hero-title">
+                <span class="hero-title-line"><span class="hero-title-inner">Your Smile,</span></span>
+                <span class="hero-title-line"><span class="hero-title-inner"><span class="accent-mint">Explained</span> First.</span></span>
+              </h2>
+              <p class="hero-sub">Every final treatment plan is confirmed personally by your dentist after examination.</p>
+            </div>
+          </div>
+
+          <div class="hero-bottom">
+            <div class="hero-ctas">
+              <a href="#care-plan" class="btn btn-primary" data-magnetic data-open-drawer>
+                <span class="btn-inner">Book Appointment <span aria-hidden="true">→</span></span>
+              </a>
+              <a href="#contact" class="btn btn-ghost" data-magnetic data-whatsapp-link>
+                <span class="btn-inner">WhatsApp Us</span>
+              </a>
+            </div>
+
+            <div class="hero-meta-bar">
+              <div class="hero-progress-wrap">
+                <span id="heroStepLabel">01 / Form</span>
+                <span class="hero-progress-track" aria-hidden="true"><span class="hero-progress-fill" id="heroProgressFill"></span></span>
+              </div>
+              <span class="hero-mode-chip" id="heroModeChip">Interactive Layers</span>
+              <div class="hero-scroll-cue" id="heroScrollCue" aria-hidden="true">
+                <span class="hero-scroll-mouse"><span></span></span>
+                <span>Scroll</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         3. TREATMENT CAROUSEL — 3D Arc + Dynamic Background Colour Morph
+         ==================================================================== -->
+    <section class="carousel-section" id="treatments" aria-roledescription="carousel" aria-label="Dental treatments">
+      <div class="carousel-glow" aria-hidden="true"></div>
+
+      <div class="carousel-top">
+        <div>
+          <p class="section-label">Treatments</p>
+          <h2 class="carousel-heading">Explore Every Option</h2>
+        </div>
+        <div class="carousel-counter" id="carouselCounter" aria-live="polite">01 / 06</div>
+      </div>
+
+      <div class="carousel-stage" id="carouselStage">
+        <div class="carousel-bg-word-wrap" aria-hidden="true">
+          <div class="carousel-bg-word" id="carouselBgWord">WHITENING</div>
+        </div>
+        <div class="carousel-track" id="carouselTrack"></div>
+      </div>
+
+      <div class="carousel-bottom">
+        <div class="carousel-info" id="carouselInfo">
+          <h3 class="carousel-item-title" id="carouselItemTitle">Whitening</h3>
+          <p class="carousel-item-desc" id="carouselItemDesc">Gentle shade refinement designed for natural enamel glow.</p>
+          <div class="carousel-item-actions">
+            <button type="button" class="carousel-pill-btn" id="carouselAddBtn" aria-pressed="false">
+              <span>+</span><span>Add to Care Plan (0 / 3)</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="carousel-controls">
+          <div class="carousel-dots" id="carouselDots" aria-label="Select a treatment"></div>
+          <div class="carousel-arrows">
+            <p class="carousel-swipe-hint">Drag · Swipe · Keys</p>
+            <button type="button" class="arrow-btn" id="carouselPrev" aria-label="Previous treatment">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M19 12H5"/><path d="m12 19-7-7 7-7"/>
+              </svg>
+            </button>
+            <button type="button" class="arrow-btn" id="carouselNext" aria-label="Next treatment">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         4. YOUR VISIT IN 4 STEPS (Pinned Tooth + Big Outlined 01-04)
+         ==================================================================== -->
+    <section class="visit-scroll" id="visit" aria-label="Your visit in 4 steps">
+      <div class="visit-pin">
+        <div class="section-shell">
+          <p class="section-kicker">Your Visit</p>
+          <h2 class="section-heading">Four Calm Steps</h2>
+        </div>
+
+        <div class="visit-grid">
+          <div class="visit-stage">
+            <div class="visit-big-num" id="visitBigNum" aria-hidden="true">01</div>
+            <svg class="visit-ring" viewBox="0 0 300 300" aria-hidden="true">
+              <defs>
+                <linearGradient id="visitRingGrad" x1="0" y1="0" x2="300" y2="300" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#7FE0C9"/>
+                  <stop offset="100%" stop-color="#FF7A59"/>
+                </linearGradient>
+              </defs>
+              <circle class="visit-ring-track" cx="150" cy="150" r="140"/>
+              <circle class="visit-ring-progress" id="visitRingProgress" cx="150" cy="150" r="140"/>
+            </svg>
+            <div class="visit-tooth-obj" id="visitToothObj">
+              <img src="assets/images/cutouts/treatment-whitening.webp" alt="Rotating 3D tooth representing each step of your visit" loading="lazy" onerror="this.onerror=null;this.src='assets/images/treatment-whitening.jpg'">
+            </div>
+          </div>
+
+          <div style="width:100%;display:flex;flex-direction:column;gap:12px;">
+            <div class="visit-mobile-card" id="visitActiveCard" aria-live="polite"></div>
+            <div class="visit-step-list" id="visitStepList"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         5. TREATMENT CARDS — Vivid Colour Row with 3D Hover Tilt
+         ==================================================================== -->
+    <section class="cards-section" id="cards" aria-label="Treatment cards">
+      <div class="section-shell cards-head reveal-up">
+        <div>
+          <p class="section-kicker" style="color:var(--mint);">Compare Treatments</p>
+          <h2 class="section-heading">Pick What Fits You</h2>
+          <p class="section-sub">Shortlist up to 3 treatments to discuss with your dentist. Prices are intentionally omitted until confirmed at the clinic.</p>
+        </div>
+        <span class="cards-scroll-hint">Swipe cards →</span>
+      </div>
+      <div class="cards-row" id="cardsRow"></div>
+    </section>
+
+    <!-- ====================================================================
+         6. BUILD YOUR CARE PLAN — 3-Slot Tray + Bounce Drop
+         ==================================================================== -->
+    <section class="plan-section" id="care-plan" aria-label="Build your care plan">
+      <div class="section-shell">
+        <div class="plan-card reveal-up">
+          <div class="plan-top">
+            <div>
+              <p class="section-kicker" style="color:#0D5C54;">Build Your Care Plan</p>
+              <h2 class="section-heading">Your 3-Slot Tray</h2>
+              <p class="section-sub">Choose up to 3 treatments from above or tap the chips below. They drop straight into your visit shortlist.</p>
+            </div>
+            <div class="plan-counter" id="planCounter" aria-live="polite">0 / 3 selected</div>
+          </div>
+
+          <div class="plan-chips" id="planQuickChips" role="group" aria-label="Quick treatment toggles"></div>
+          <div class="plan-slots" id="planSlots" aria-live="polite"></div>
+
+          <div class="plan-bottom">
+            <p class="plan-disclaimer">
+              <strong>Note:</strong> Your dentist confirms the final treatment plan and clinical suitability after an in-person examination.
+            </p>
+            <button type="button" class="btn btn-primary" id="openPlanDrawerBtn" data-magnetic>
+              <span class="btn-inner">Review &amp; Send Plan <span aria-hidden="true">→</span></span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         7. 3D CLINIC TOUR — Curved Gallery Corridor
+         ==================================================================== -->
+    <section class="tour-scroll" id="clinic" aria-label="3D clinic gallery tour">
+      <div class="tour-pin">
+        <div class="tour-top">
+          <div>
+            <p class="section-kicker" style="color:var(--mint);">Clinic Tour</p>
+            <h2 class="section-heading">Inside The Space</h2>
+          </div>
+          <span class="tour-active-pill" id="tourActiveRoom">01 / Reception Lounge</span>
+        </div>
+
+        <div class="tour-viewport">
+          <div class="tour-corridor" id="tourCorridor"></div>
+        </div>
+
+        <div class="tour-jumps" id="tourJumps" aria-label="Jump to clinic room"></div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         8. DOCTOR SECTION — Parallax Portrait Slot (Placeholder by default)
+         ==================================================================== -->
+    <section class="doctor-section" id="doctor" aria-label="Meet the doctor">
+      <div class="section-shell doctor-grid reveal-up">
+        <div class="doctor-frame" id="doctorFrame">
+          <div class="doctor-placeholder">
+            <div class="doctor-silhouette" aria-hidden="true">
+              <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="8" r="4"/>
+                <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/>
+              </svg>
+            </div>
+            <strong>Real Doctor Photo Slot</strong>
+            <span>Add your verified portrait later in <code>js/config.js</code></span>
+            <code>assets/images/doctor-portrait.jpg</code>
+          </div>
+        </div>
+
+        <div>
+          <p class="section-kicker" style="color:#0D5C54;">Doctor</p>
+          <h2 class="section-heading" id="doctorName">[DOCTOR NAME]</h2>
+          <div class="doctor-meta-pills">
+            <span class="meta-pill" id="doctorDegree">[DEGREE]</span>
+            <span class="meta-pill" id="doctorExperience">[EXPERIENCE]</span>
+          </div>
+          <p class="doctor-bio" id="doctorBio">Replace this line with a short, factual introduction once clinic details are ready.</p>
+          <div style="margin-top:24px;">
+            <button type="button" class="btn btn-mint" data-open-drawer data-magnetic>
+              <span class="btn-inner">Request a Consultation <span aria-hidden="true">→</span></span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         9. OPT-IN REVIEWS & BEFORE/AFTER (Hidden unless consented data set)
+         ==================================================================== -->
+    <section class="reviews-section" id="reviews" hidden aria-label="Patient stories">
+      <div class="section-shell">
+        <p class="section-kicker" style="color:#0D5C54;">Patient Stories</p>
+        <h2 class="section-heading">Real Consented Reviews</h2>
+        <div class="reviews-grid" id="reviewsGrid"></div>
+        <div class="ba-wrap" id="beforeAfterWrap" hidden></div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         10. FAQ ACCORDION
+         ==================================================================== -->
+    <section class="faq-section" id="faq" aria-label="Frequently asked questions">
+      <div class="section-shell reveal-up" style="max-width:900px;">
+        <p class="section-kicker" style="color:#0D5C54;">Questions</p>
+        <h2 class="section-heading">Good To Know</h2>
+        <div class="faq-list" id="faqList"></div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         FINAL CTA, CONTACT DETAILS & MAP
+         ==================================================================== -->
+    <section class="contact-section" id="contact" aria-label="Contact and booking">
+      <div class="section-shell">
+        <div class="contact-grid">
+          <div class="reveal-up">
+            <p class="section-kicker" style="color:var(--mint);">Book A Visit</p>
+            <h2 class="section-heading">Ready For A Calmer Visit?</h2>
+            <p class="section-sub">Share your preferred treatments and date in seconds — final plans are always confirmed personally by your dentist after examination.</p>
+
+            <div class="contact-ctas">
+              <button type="button" class="btn btn-primary" data-open-drawer data-magnetic>
+                <span class="btn-inner">Open Care Plan <span aria-hidden="true">→</span></span>
+              </button>
+              <a href="#contact" class="btn btn-ghost" data-whatsapp-link data-magnetic>
+                <span class="btn-inner">WhatsApp Us</span>
+              </a>
+            </div>
+
+            <div class="contact-details">
+              <div class="detail-card"><span>Address</span><strong data-address>[ADDRESS]</strong></div>
+              <div class="detail-card"><span>City</span><strong data-city>[CITY]</strong></div>
+              <div class="detail-card"><span>Hours</span><strong data-hours>[HOURS]</strong></div>
+              <div class="detail-card"><span>Phone</span><strong><a href="tel:+0000000000" data-phone-link data-phone-display>[PHONE]</a></strong></div>
+            </div>
+          </div>
+
+          <div class="map-slot reveal-up" id="contactMapSlot">
+            <div class="map-placeholder">
+              <strong>Clinic Map Slot</strong>
+              <span>Paste your Google Maps embed URL into <code>mapEmbedUrl</code> inside <code>js/config.js</code> to display an interactive map here.</span>
+            </div>
+          </div>
+        </div>
+
+        <footer class="site-footer">
+          <div><strong data-clinic-name>[CLINIC NAME]</strong> · <span data-city>[CITY]</span> · WhatsApp: <span data-whatsapp-display>[WHATSAPP]</span></div>
+          <div class="footer-links">
+            <a href="#hero">Top</a>
+            <a href="#treatments">Treatments</a>
+            <a href="#visit">Your Visit</a>
+            <a href="#care-plan">Care Plan</a>
+            <a href="#clinic">Clinic Tour</a>
+            <a href="#faq">FAQ</a>
+          </div>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <!-- Slide-Over Care Plan & WhatsApp Booking Drawer -->
+  <div class="drawer-scrim" id="planDrawerScrim" aria-hidden="true"></div>
+  <aside class="plan-drawer" id="planDrawer" role="dialog" aria-modal="true" aria-labelledby="planDrawerTitle" aria-hidden="true">
+    <div class="drawer-head">
+      <h2 id="planDrawerTitle">Your Care Plan</h2>
+      <button type="button" class="drawer-close" id="planDrawerClose" aria-label="Close care plan drawer">×</button>
+    </div>
+    <div class="drawer-body">
+      <div class="drawer-list" id="drawerSelectedList"></div>
+
+      <p class="plan-disclaimer">
+        The dentist confirms your final treatment plan after an in-person examination.
+      </p>
+
+      <form class="drawer-form" id="planForm" novalidate>
+        <label class="field-label" for="planNameInput">
+          Your Name
+          <input id="planNameInput" class="field-input" type="text" autocomplete="name" placeholder="Full name" required>
+        </label>
+        <label class="field-label" for="planPhoneInput">
+          Phone Number
+          <input id="planPhoneInput" class="field-input" type="tel" autocomplete="tel" placeholder="+00 00000 00000" required>
+        </label>
+        <label class="field-label" for="planDateInput">
+          Preferred Date
+          <input id="planDateInput" class="field-input" type="date">
+        </label>
+        <button type="submit" class="btn btn-primary" style="width:100%;margin-top:4px;">
+          <span class="btn-inner">Prepare WhatsApp Message →</span>
+        </button>
+        <p class="drawer-feedback" id="planFormFeedback" role="status" aria-live="polite"></p>
+      </form>
+
+      <div class="drawer-preview" id="planWhatsappPreview" hidden>
+        <pre id="planPreviewText"></pre>
+        <button type="button" class="btn btn-mint" id="planCopyMsgBtn" style="min-height:42px;width:100%;">
+          <span class="btn-inner">Copy Message</span>
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Toast feedback -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Mobile Sticky Bottom Action Bar (<= 768px) -->
+  <nav class="mobile-bar" aria-label="Quick clinic actions">
+    <a href="tel:+0000000000" class="mobile-bar-btn" data-phone-link>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+      </svg>
+      <span>Call</span>
+    </a>
+    <a href="#contact" class="mobile-bar-btn mobile-bar-btn--mint" data-whatsapp-link>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+      </svg>
+      <span>WhatsApp</span>
+    </a>
+    <button type="button" class="mobile-bar-btn mobile-bar-btn--book" data-open-drawer>
+      <span>Book Now</span>
+    </button>
+  </nav>
+
+  <!-- Animation Libraries (graceful fallback if offline) -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js" defer></script>
+
+  <!-- Site Modules -->
+  <script src="js/config.js" defer></script>
+  <script src="js/hero-sequence.js" defer></script>
+  <script src="js/carousel.js" defer></script>
+  <script src="js/sections.js" defer></script>
+  <script src="js/app.js" defer></script>
+</body>
+</html>
